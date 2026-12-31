@@ -1,22 +1,70 @@
-# <img src="public/sacolinha.svg" width="44" alt=""> Sacolinha
+<div align="center">
 
-Uma loja virtual sua, no seu computador ou no seu servidor. Você escolhe o tipo (calçados, suplementos, móveis, sexy shop, doces, brinquedos...), ela já nasce montada, e aí é colocar as suas fotos e vender.
+<img src="public/sacolinha.svg" width="84" alt="">
+
+# Sacolinha
+
+**A loja virtual inteira: vitrine, pagamento, entrega, clube e painel. Sua, no seu computador ou no seu servidor.**
+
+Solte a foto do celular, o fundo some e o produto está à venda. Grátis, de código aberto e sem mensalidade.
+
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-22c55e?style=flat-square)](LICENSE)
+[![Node 22.13+](https://img.shields.io/badge/node-22.13%2B-3b82f6?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org)
+[![React 19](https://img.shields.io/badge/react-19-4f46e5?style=flat-square&logo=react&logoColor=white)](https://react.dev)
+[![SQLite](https://img.shields.io/badge/banco-SQLite-0f80cc?style=flat-square&logo=sqlite&logoColor=white)](#seus-dados)
+[![Testes](https://img.shields.io/badge/testes-257-f0654a?style=flat-square)](testes)
+
+<br>
+
+<a href="#instalar"><img src="https://img.shields.io/badge/Instalar-15171c?style=for-the-badge" alt="Instalar" height="44"></a>
+&nbsp;
+<a href="#testar-antes-de-usar"><img src="https://img.shields.io/badge/Testar%20com%20uma%20loja%20cheia-f0654a?style=for-the-badge" alt="Testar com uma loja cheia" height="44"></a>
+&nbsp;
+<a href="#vídeo"><img src="https://img.shields.io/badge/Ver%20o%20v%C3%ADdeo-ff0033?style=for-the-badge&logo=youtube&logoColor=white" alt="Ver o vídeo" height="44"></a>
+
+<br><br>
+
+<img src=".github/imagens/capa.jpg" alt="A loja no computador, o painel no modo escuro e a loja no celular" width="100%">
+
+</div>
+
+## A foto entra, a loja se monta
+
+<img src=".github/imagens/cadastro.gif" alt="A foto de um urso de pelúcia entra no cadastro, o fundo some e a cor da loja muda para combinar com ele" width="100%">
+
+Foto do celular, em cima da mesa mesmo. O fundo sai no seu computador, sem mandar a foto para nenhum site, e a cor da página nasce do produto. Na animação acima, a espera foi cortada: [veja o tempo de verdade](#tirar-fundo).
+
+<!-- VIDEO:INICIO -->
+## Vídeo
+
+O passo a passo, da instalação à primeira venda, sai em breve no canal: **[youtube.com/@mongarde](https://www.youtube.com/@mongarde)**
+<!-- VIDEO:FIM -->
 
 ## Instalar
 
-**No Windows:** baixe em Code, Download ZIP, extraia a pasta e abra o `abrir-no-windows.bat` com dois cliques. Ele baixa o que faltar, até o Node, monta a loja e abre o painel no navegador. Se aparecer "O Windows protegeu o computador", clique em Mais informações e Executar assim mesmo. Para usar outro dia, abra o mesmo arquivo.
+### Windows
 
-**No Mac, no Linux ou pelo terminal:**
+1. [**Baixe o projeto**](https://github.com/matheusmongarde/sacolinha/archive/refs/heads/main.zip) e extraia a pasta. Não abra de dentro do ZIP.
+2. Dê dois cliques em `abrir-no-windows.bat`.
+3. O painel abre sozinho no navegador.
 
-Precisa do [Node](https://nodejs.org) 22.13 ou mais novo. Na pasta do projeto:
+Ele baixa o que faltar, até o Node, e monta a loja. Na primeira vez leva alguns minutos. Se aparecer "O Windows protegeu o computador", clique em **Mais informações** e **Executar assim mesmo**. Para usar outro dia, abra o mesmo arquivo.
 
-```
+### Mac e Linux
+
+Precisa do [Node](https://nodejs.org) 22.13 ou mais novo.
+
+```bash
+git clone https://github.com/matheusmongarde/sacolinha.git
+cd sacolinha
 npm install
 npm run build
 npm start
 ```
 
 O terminal mostra o link do painel com um código. Abra por ele: sem o código, ninguém vira dono no seu lugar.
+
+> Quer vender para valer? Veja [Pôr na internet](#pôr-na-internet).
 
 ## Testar antes de usar
 
@@ -25,6 +73,93 @@ Na primeira tela, aperte **Testar a loja antes de usar**. Em poucos segundos voc
 Pode mexer em tudo. Compre pela loja, no celular também, e veja o pedido cair no painel: o pagamento, o frete e a nota são de demonstração, e nada é cobrado. Em Produtos, Tirar fundo, já tem fotos prontas para experimentar.
 
 Quando quiser a sua, aperte **Criar a minha**, no alto do painel. A loja de teste é apagada e a sua começa limpa.
+
+## Telas
+
+<img src=".github/imagens/claro-escuro.jpg" alt="O painel Hoje, metade claro e metade escuro" width="100%">
+
+| Pedidos | Dinheiro |
+| --- | --- |
+| <img src=".github/imagens/pedidos.jpg" alt="Pedidos: o caminho de cada um, de falta pagar até trocas"> | <img src=".github/imagens/dinheiro.jpg" alt="Dinheiro: quanto vendeu, quanto sobrou e onde dá para ganhar mais"> |
+| **Clientes** | **Clube** |
+| <img src=".github/imagens/clientes.jpg" alt="Clientes: quem já deveria ter voltado e a mensagem pronta"> | <img src=".github/imagens/clube.jpg" alt="Clube: mensalidades, benefícios e quem participa"> |
+| **Tirar fundo** | **Página da loja** |
+| <img src=".github/imagens/fundo.jpg" alt="Tirar fundo: uma fila de fotos sendo recortadas"> | <img src=".github/imagens/pagina.jpg" alt="Página da loja: edição com a prévia do lado"> |
+| **Promoções** | **Produto na loja** |
+| <img src=".github/imagens/promocoes.jpg" alt="Promoções: cupons e quanto cada um vendeu"> | <img src=".github/imagens/produto.jpg" alt="Página do produto, com parcelas, Pix e frete"> |
+
+<img src=".github/imagens/celular.jpg" alt="Três celulares: a página do produto, a abertura da loja e o painel" width="100%">
+
+As pessoas e as vendas das imagens são inventadas.
+
+## O que já faz
+
+São 12 tipos de loja prontos: calçados, suplementos, móveis, sexy shop, eletrônicos, doces, relógios, brinquedos, roupas, beleza, pet e outro. Ela já nasce cheia, com produtos de exemplo do tipo escolhido, e dá para apagar todos de uma vez.
+
+<details open>
+<summary><b>Vender</b></summary>
+
+- **Loja:** destaques, coleções, busca, favoritos, sacola, cupom e atalhos no celular. As cores saem da foto de cada produto.
+- **Pagamento:** conecte o Mercado Pago ou a Stripe em Configurações, Conexões. O Pix confirma sozinho, o cartão parcela pelo Mercado Pago e o dinheiro volta em um botão, inteiro ou em parte. Também dá para aceitar pagar ao receber.
+- **Clube:** uma assinatura por mês com o nome e o preço que você escolher. Quem entra paga menos nos produtos, ganha frete grátis nas regras que você definir e pode comprar lançamentos antes de todo mundo. A pessoa pula um ou dois meses, troca o cartão e cancela sozinha, e nos primeiros 7 dias recebe a mensalidade de volta. O benefício só vale pelo mês pago. No painel, a tela mostra quanto o clube traria e custaria com as suas vendas dos últimos 90 dias. Precisa do Mercado Pago ou da Stripe, e do e-mail conectado. Sem isso, você vê tudo em demonstração.
+- **Campanhas:** escolha o dia e a hora de começar e de terminar. Os preços, a faixa com contagem e as cores mudam sozinhos e voltam ao normal no fim. Você vê a loja vestida de campanha antes de todo mundo.
+- **Compre junto:** monte conjuntos de 2 a 5 produtos com desconto em porcentagem ou em reais. O desconto aparece na página de cada produto e entra sozinho na sacola. O painel sugere pares que seus clientes já compraram juntos.
+- **Crédito na loja:** vale um código, serve com ou sem conta e pode ter um bônus para quem prefere crédito em vez de dinheiro. O que sobra fica para a próxima compra.
+- **Sacola esquecida:** quem escreve o e-mail e sai sem comprar recebe um lembrete com a sacola montada, e outro no dia seguinte, com cupom se você quiser. A pessoa para de receber em um clique. O painel mostra quanto voltou.
+- **Avise-me quando chegar:** no tamanho ou na cor que acabou, o cliente deixa o e-mail. Quando o estoque volta, a loja avisa sozinha, na ordem de quem pediu. No Estoque você vê quantas pessoas esperam cada um.
+- **Avaliações com foto:** depois que o pedido chega, a loja pergunta o que a pessoa achou. Só quem comprou avalia. Você publica, responde ou tira, e pode dar um crédito para quem manda foto, qualquer que seja a nota.
+- **Arte para post:** a imagem do feed e a do story saem prontas, com a foto, a letra e as cores da sua loja, e o texto com o link do produto.
+</details>
+
+<details>
+<summary><b>Entregar</b></summary>
+
+<img src=".github/imagens/mapa.jpg" alt="Página do pedido: o mapa do Brasil com a cidade onde o pacote está" width="100%">
+
+- **Rastreio no mapa:** o cliente vê as cidades por onde o pacote passou, o último lugar e o que falta. A postagem e a entrega entram sozinhas pelo Melhor Envio, e você escreve os outros passos à mão. Se o pacote travar, marque o motivo e o pedido sobe para o topo da fila.
+- **Frete:** conecte o Melhor Envio em Configurações, Conexões, e diga de onde você envia em Entrega. O cliente escreve o CEP no produto e vê preço e prazo dos Correios e das transportadoras. Suas entregas próprias continuam valendo, e cada uma pode atender só alguns CEPs.
+- **Frete grátis:** crie quantas regras quiser, por valor, estado, produto ou primeira compra, com limite de quanto a loja paga. Antes de salvar, a tela mostra quanto a regra teria custado nas suas vendas dos últimos 90 dias.
+- **Dia da entrega:** o cliente vê "Chega até sexta, 2 de janeiro" no produto, no fechamento e no pedido. A conta usa o prazo da entrega, os dias que cada produto pede para ficar pronto, a hora em que a loja fecha, os feriados nacionais e o seu recesso. Em Pedidos, quem precisa sair primeiro aparece no topo.
+- **Etiquetas:** em Pedidos, Enviar, compre e imprima as etiquetas de vários pedidos de uma vez, com a lista do que pegar no estoque. A etiqueta sai do saldo da sua carteira no Melhor Envio.
+- **Como você prepara:** em Configurações, Pedidos, escolha se a loja separa, embala e envia em três passos, em dois ou de uma vez.
+- **Quando algo dá errado:** faltou produto na hora de separar? Devolva o dinheiro, dê crédito, mande outro no lugar ou espere chegar, e a mensagem para o cliente sai pronta. Pacote travou ou voltou? Marque o motivo e ele vai para o topo.
+- **Trocas e devoluções:** o cliente pede na página do pedido, com foto quando é defeito, e escolhe outro tamanho ou cor, o dinheiro de volta ou crédito na loja. Você aprova, manda a etiqueta de volta dos Correios pelo Melhor Envio (ou combina outro jeito), confere o que chegou e termina em um botão. O estoque, o dinheiro e o pedido novo se acertam sozinhos.
+- **Cancelar sozinho:** antes de o pedido sair, o cliente cancela pela página dele e o dinheiro volta. Dá para desligar.
+</details>
+
+<details>
+<summary><b>Cuidar do negócio</b></summary>
+
+- **Hoje:** tudo que está esperando você, em ordem de urgência, e as vendas do período.
+- **Pedidos:** um caminho só, de falta pagar até trocas, com quantos tem e quantos atrasaram em cada passo. Venda feita fora do site entra à mão, no mesmo estoque.
+- **Estoque:** previsão de quando acaba e pedido de compra pronto para copiar.
+- **Clientes:** o que cada um já comprou, trocou e avaliou, e quem já deveria ter voltado.
+- **Lucro por venda:** cada pedido mostra o que sobrou depois do custo, da taxa do pagamento, da entrega, da embalagem e do imposto. Quando falta um custo, ela diz qual. Nas Análises, dá para ver para onde foi o dinheiro.
+- **Equipe e cargos:** chame quem trabalha com você e diga, parte por parte, se a pessoa não vê, só vê ou mexe. Valores, lucro, contato do cliente e devolução de dinheiro têm permissão separada. Já vêm quatro cargos prontos (Atendimento, Separação, Financeiro e Catálogo), e "Ver como" mostra o painel pelos olhos de cada um. O pedido guarda quem fez cada passo.
+- **Conversas, calendário e mural:** a equipe se fala e se organiza dentro do painel.
+- **Área do cliente:** a pessoa entra com um código que chega por e-mail, sem senha. Lá ela acompanha os pedidos, compra de novo e guarda os endereços. Só aparece com o e-mail conectado; antes disso, só você vê, com o painel logado.
+- **Privacidade:** o texto é escrito pela loja, só com o que está ligado nela, e você pode trocar pelo seu.
+</details>
+
+<details>
+<summary><b>Nota fiscal, direto na Sefaz</b></summary>
+
+A loja emite direto na Sefaz do seu estado, com o [nfephp](https://github.com/nfephp-org), sem mensalidade e sem empresa no meio. Você precisa do certificado digital A1 da empresa (arquivo .pfx ou .p12), da inscrição estadual e da empresa liberada para emitir NF-e. Envie o certificado em Configurações, Conexões, e preencha a parte fiscal com o seu contador.
+
+A nota sai quando o pedido é pago, quando ele sai ou só quando você mandar. A loja também faz a nota da devolução, o cancelamento, a carta de correção, o PDF e um arquivo por mês com todos os XMLs para o contador. Se a Sefaz cair, a nota espera e sai depois, sem duplicar. Atende Simples Nacional e MEI. Já emitia em outro programa? Use outra série ou diga o número da próxima nota.
+
+Quem assina a nota é o PHP (8.1 ou mais novo), que precisa estar no computador da loja. No servidor, o `instalar.sh` já põe. No Mac, o jeito mais rápido é o PHP pronto num arquivo só: baixe em [static-php.dev](https://dl.static-php.dev/static-php-cli/common/) o `cli-macos` do seu processador (`aarch64` nos Macs com chip Apple, `x86_64` nos Intel), abra o `.tar.gz` e ponha o arquivo `php` numa pasta `.php` dentro da loja. `brew install php` também serve. No Ubuntu: `sudo apt install php-cli php-curl php-gd php-mbstring php-soap php-xml`. No Windows, baixe em [windows.php.net](https://windows.php.net/download), ligue `curl`, `gd`, `mbstring`, `openssl` e `soap` no `php.ini` e ponha a pasta inteira do PHP com o nome `.php` dentro da loja. Sem o PHP, o resto da loja funciona normalmente.
+
+A loja só manda a nota depois de conferir que é mesmo a Sefaz do outro lado. Se aparecer que ela não conseguiu confirmar, o seu estado pode ter trocado de autoridade: `fiscal/LEIA.md` mostra como juntar a nova.
+
+O certificado está num formato antigo e não abriu? Converta e envie o novo. O arquivo `meio.pem` guarda a sua chave sem senha: apague no fim.
+
+```
+openssl pkcs12 -legacy -in antigo.pfx -out meio.pem -nodes
+openssl pkcs12 -export -in meio.pem -out novo.pfx
+rm meio.pem
+```
+</details>
 
 ## Tirar fundo
 
@@ -40,105 +175,25 @@ A memória é devolvida um minuto e meio depois da última foto. Para escolher n
 
 Num servidor Linux, instale com `ONNXRUNTIME_NODE_INSTALL=skip npm install`: assim ele não baixa o pacote de placa de vídeo, que a loja não usa.
 
-## O que já faz
+## Conexões
 
-Toda loja nova já nasce cheia, com produtos de exemplo do tipo escolhido. Dá para apagar todos de uma vez quando os seus estiverem prontos.
+Nenhuma é obrigatória. Sem conexão, você logado vê tudo em demonstração: pagamento, frete e até o pacote andando no mapa.
 
-**A loja**
-- Página inteira: produtos em destaque, novidades, coleções, cartão grande, produto de perto, mais vendidos e rodapé
-- As cores do ambiente saem da foto de cada produto
-- Favoritos, guardados no aparelho do cliente, e barra de atalhos no celular
-- Busca, página de cada coleção, sacola, cupom e página do pedido para o cliente acompanhar
-- 12 tipos de loja já montados: calçados, suplementos, móveis, sexy shop, eletrônicos, doces, relógios, brinquedos, roupas, beleza, pet e outro
+| Conexão | Para quê |
+| --- | --- |
+| Mercado Pago | Pix e cartão parcelado |
+| Stripe | Cartão, até de fora do Brasil |
+| Melhor Envio | Preço, prazo, etiqueta e rastreio dos Correios e das transportadoras |
+| Sefaz | Nota fiscal, sem mensalidade |
+| Gmail, outro e-mail ou Resend | Avisar o cliente a cada passo do pedido |
+| Google Shopping e Instagram | Seus produtos na busca e na loja deles, com preço e estoque de agora |
+| Google Analytics, Meta e TikTok | Medir, só com quem aceitou |
+| [ZapFlow](https://github.com/matheusmongarde/zapflow) **(em breve)** | Cliente e pedido dentro do seu WhatsApp |
+| [PomboFlow](https://github.com/matheusmongarde/pomboflow) **(em breve)** | E-mails da loja e lista de quem comprou |
 
-**O painel**
-- Hoje: tudo que está esperando você, em ordem de urgência, e as vendas do período
-- Pedidos num caminho só: falta pagar, separar, embalar, enviar, a caminho e trocas, cada passo com quantos tem e quantos atrasaram
-- Ficha de cada cliente com tudo que já comprou, trocou e avaliou, o que está pendente e o que mais leva
-- Venda feita fora do site, lançada à mão, com o mesmo estoque e o mesmo caminho
-- Busca que acha pedido, cliente, produto e tela (⌘K ou Ctrl K)
-- Produtos com fotos, cor, tamanho, preço, custo e estoque por opção.
-- Cadastro ao vivo: solte a foto do produto e veja o fundo sumir, a cor da loja nascer da foto e a página se montar. Tem fotos de teste para experimentar sem ter nenhuma
-- Tirar fundo: solte até 20 fotos e o produto sai recortado, mesmo com fundo bagunçado. Dá para corrigir com o pincel, baixar em PNG ou já criar o produto. A fila continua enquanto você usa o painel e volta de onde estava se a página recarregar
-- Estoque com previsão de quando acaba e pedido de compra pronto para copiar
-- Coleções, cupons e planilhas para baixar
-- Página da loja com prévia: clique numa parte e troque o texto, a foto, as cores ou esconda
-- Horários, pedido mínimo, limite por dia, entregas, pagamento, trocas e privacidade
-- Claro e escuro, no computador e no celular
+O passo a passo de cada uma está no painel, em **Configurações, Conexões**. ZapFlow e PomboFlow já podem ser usados sozinhos; a versão deles que conversa com a loja ainda vai sair.
 
-**Pagamento:** conecte o Mercado Pago ou a Stripe em Configurações, Conexões. O Pix confirma sozinho, o cartão parcela pelo Mercado Pago e o dinheiro volta em um botão, inteiro ou em parte. Também dá para aceitar pagar ao receber.
-
-Sem conexão nenhuma, abra a loja com o painel logado: aparece um pagamento de demonstração que só você vê.
-
-**E-mail:** conecte o e-mail da loja em Configurações, Conexões (no Gmail, com uma senha de app; também dá para usar o Resend, com a chave da API). A loja passa a avisar o cliente a cada passo do pedido, e você, quando entra um pedido novo. Em Avisos dá para desligar cada um, pôr uma frase sua e ver como chega.
-
-**Área do cliente:** a pessoa entra com um código que chega por e-mail, sem senha. Lá ela acompanha os pedidos, compra de novo e guarda os endereços. Só aparece com o e-mail conectado; antes disso, só você vê, com o painel logado.
-
-**WhatsApp com o ZapFlow (em breve):** a versão do ZapFlow que conversa com a loja ainda vai sair. O [ZapFlow](https://github.com/matheusmongarde/zapflow) é grátis e de código aberto. Nele, em Configurações, API e chaves, crie uma chave do tipo Loja online e cole em Configurações, Conexões da loja. Cada compra vira cliente e pedido lá, os dois andam juntos e os avisos do pedido saem pelo seu WhatsApp. Cancelar e devolver dinheiro continuam só na loja.
-
-**E-mail e lista com o PomboFlow (em breve):** a versão do PomboFlow que conversa com a loja ainda vai sair. O [PomboFlow](https://github.com/matheusmongarde/pomboflow) também é grátis e de código aberto. Nele, em IA e API, crie uma chave com permissão total e cole na loja. Os e-mails saem por ele e quem compra entra na sua lista com as etiquetas `loja`, `cliente`, `comprou de novo`, `novidades` e `clube`. Os dois usam a porta 4280: no mesmo computador, ligue o PomboFlow com `PORT=4281 npm start`.
-
-**Google Shopping e Instagram:** o catálogo fica em `/catalogo.xml`, sempre com o preço e o estoque de agora. Copie o endereço em Conexões e cole no Merchant Center ou no Gerenciador de Vendas.
-
-**Google Analytics e pixels:** cole o código de cada um em Conexões. Nada é carregado antes de a pessoa aceitar, e eles rodam numa moldura separada, sem enxergar o endereço do pedido nem da conta.
-
-**Frete:** conecte o Melhor Envio em Configurações, Conexões, e diga de onde você envia em Entrega. O cliente escreve o CEP no produto e vê preço e prazo dos Correios e das transportadoras. Suas entregas próprias continuam valendo, e cada uma pode atender só alguns CEPs.
-
-**Frete grátis:** crie quantas regras quiser, por valor, estado, produto ou primeira compra, com limite de quanto a loja paga. Antes de salvar, a tela mostra quanto a regra teria custado nas suas vendas dos últimos 90 dias.
-
-**Equipe e cargos:** chame quem trabalha com você e diga, parte por parte, se a pessoa não vê, só vê ou mexe. Valores, lucro, contato do cliente e devolução de dinheiro têm permissão separada. Já vêm quatro cargos prontos (Atendimento, Separação, Financeiro e Catálogo), e "Ver como" mostra o painel pelos olhos de cada um. O pedido guarda quem fez cada passo.
-
-**Como você prepara:** em Configurações, Pedidos, escolha se a loja separa, embala e envia em três passos, em dois ou de uma vez.
-
-**Quando algo dá errado:** faltou produto na hora de separar? Devolva o dinheiro, dê crédito, mande outro no lugar ou espere chegar, e a mensagem para o cliente sai pronta. Pacote travou ou voltou? Marque o motivo e ele vai para o topo.
-
-**Etiquetas:** em Pedidos, Enviar, compre e imprima as etiquetas de vários pedidos de uma vez, com a lista do que pegar no estoque. A etiqueta sai do saldo da sua carteira no Melhor Envio.
-
-**Rastreio no mapa:** o cliente vê as cidades por onde o pacote passou, o último lugar e o que falta. A postagem e a entrega entram sozinhas pelo Melhor Envio, e você escreve os outros passos à mão. Se o pacote travar, marque o motivo e o pedido sobe para o topo da fila.
-
-**Trocas e devoluções:** o cliente pede na página do pedido, com foto quando é defeito, e escolhe outro tamanho ou cor, o dinheiro de volta ou crédito na loja. Você aprova, manda a etiqueta de volta dos Correios pelo Melhor Envio (ou combina outro jeito), confere o que chegou e termina em um botão. O estoque, o dinheiro e o pedido novo se acertam sozinhos.
-
-**Clube:** uma assinatura por mês com o nome e o preço que você escolher. Quem entra paga menos nos produtos, ganha frete grátis nas regras que você definir e pode comprar lançamentos antes de todo mundo. A pessoa pula um ou dois meses, troca o cartão e cancela sozinha, e nos primeiros 7 dias recebe a mensalidade de volta. O benefício só vale pelo mês pago. No painel, a tela mostra quanto o clube traria e custaria com as suas vendas dos últimos 90 dias. Precisa do Mercado Pago ou da Stripe, e do e-mail conectado. Sem isso, você vê tudo em demonstração.
-
-**Crédito na loja:** vale um código, serve com ou sem conta e pode ter um bônus para quem prefere crédito em vez de dinheiro. O que sobra fica para a próxima compra.
-
-**Dia da entrega:** o cliente vê "Chega até sexta, 2 de janeiro" no produto, no fechamento e no pedido. A conta usa o prazo da entrega, os dias que cada produto pede para ficar pronto, a hora em que a loja fecha, os feriados nacionais e o seu recesso. Em Pedidos, quem precisa sair primeiro aparece no topo.
-
-**Compre junto:** monte conjuntos de 2 a 5 produtos com desconto em porcentagem ou em reais. O desconto aparece na página de cada produto e entra sozinho na sacola. O painel sugere pares que seus clientes já compraram juntos.
-
-**Campanhas:** escolha o dia e a hora de começar e de terminar. Os preços, a faixa com contagem e as cores mudam sozinhos e voltam ao normal no fim. Você vê a loja vestida de campanha antes de todo mundo.
-
-**Privacidade:** o texto é escrito pela loja, só com o que está ligado nela, e você pode trocar pelo seu.
-
-**Sacola esquecida:** quem escreve o e-mail e sai sem comprar recebe um lembrete com a sacola montada, e outro no dia seguinte, com cupom se você quiser. A pessoa para de receber em um clique. O painel mostra quanto voltou.
-
-**Avise-me quando chegar:** no tamanho ou na cor que acabou, o cliente deixa o e-mail. Quando o estoque volta, a loja avisa sozinha, na ordem de quem pediu. No Estoque você vê quantas pessoas esperam cada um.
-
-**Avaliações com foto:** depois que o pedido chega, a loja pergunta o que a pessoa achou. Só quem comprou avalia. Você publica, responde ou tira, e pode dar um crédito para quem manda foto, qualquer que seja a nota.
-
-**Lucro por venda:** cada pedido mostra o que sobrou depois do custo, da taxa do pagamento, da entrega, da embalagem e do imposto. Quando falta um custo, ela diz qual. Nas Análises, dá para ver para onde foi o dinheiro.
-
-**Arte para post:** a imagem do feed e a do story saem prontas, com a foto, a letra e as cores da sua loja, e o texto com o link do produto.
-
-**Cancelar sozinho:** antes de o pedido sair, o cliente cancela pela página dele e o dinheiro volta. Dá para desligar.
-
-**Nota fiscal:** a loja emite direto na Sefaz do seu estado, com o [nfephp](https://github.com/nfephp-org), sem mensalidade e sem empresa no meio. Você precisa do certificado digital A1 da empresa (arquivo .pfx ou .p12), da inscrição estadual e da empresa liberada para emitir NF-e. Envie o certificado em Configurações, Conexões, e preencha a parte fiscal com o seu contador.
-
-A nota sai quando o pedido é pago, quando ele sai ou só quando você mandar. A loja também faz a nota da devolução, o cancelamento, a carta de correção, o PDF e um arquivo por mês com todos os XMLs para o contador. Se a Sefaz cair, a nota espera e sai depois, sem duplicar. Atende Simples Nacional e MEI. Já emitia em outro programa? Use outra série ou diga o número da próxima nota.
-
-Quem assina a nota é o PHP (8.1 ou mais novo), que precisa estar no computador da loja. No servidor, o `instalar.sh` já põe. No Mac, o jeito mais rápido é o PHP pronto num arquivo só: baixe em [static-php.dev](https://dl.static-php.dev/static-php-cli/common/) o `cli-macos` do seu processador (`aarch64` nos Macs com chip Apple, `x86_64` nos Intel), abra o `.tar.gz` e ponha o arquivo `php` numa pasta `.php` dentro da loja. `brew install php` também serve. No Ubuntu: `sudo apt install php-cli php-curl php-gd php-mbstring php-soap php-xml`. No Windows, baixe em [windows.php.net](https://windows.php.net/download), ligue `curl`, `gd`, `mbstring`, `openssl` e `soap` no `php.ini` e ponha a pasta inteira do PHP com o nome `.php` dentro da loja. Sem o PHP, o resto da loja funciona normalmente.
-
-A loja só manda a nota depois de conferir que é mesmo a Sefaz do outro lado. Se aparecer que ela não conseguiu confirmar, o seu estado pode ter trocado de autoridade: `fiscal/LEIA.md` mostra como juntar a nova.
-
-O certificado está num formato antigo e não abriu? Converta e envie o novo. O arquivo `meio.pem` guarda a sua chave sem senha: apague no fim.
-
-```
-openssl pkcs12 -legacy -in antigo.pfx -out meio.pem -nodes
-openssl pkcs12 -export -in meio.pem -out novo.pfx
-rm meio.pem
-```
-
-Sem conexão nenhuma, o dono logado vê fretes de demonstração e consegue simular o pacote andando.
+> As chaves ficam cifradas no seu computador. As taxas de pagamento e o frete são cobrados por cada empresa, direto na sua conta.
 
 ## Pôr na internet
 
@@ -192,8 +247,46 @@ Para voltar uma cópia: pare a loja, apague `loja.sqlite`, `loja.sqlite-wal` e `
 
 Esqueceu a senha? `npm run nova-senha`
 
-## Obrigado
+## Por dentro
+
+| Pasta | O que tem |
+| --- | --- |
+| `src/loja` | A loja que o cliente vê |
+| `src/painel` | O painel do dono e da equipe |
+| `server` | A API, o banco, os pagamentos, o frete e o tira-fundo |
+| `server/conexoes` | Uma conexão por arquivo |
+| `compartilhado` | O que a loja e o servidor usam igual, como prazo e tipos de loja |
+| `fiscal` | A nota fiscal, em PHP |
+| `testes` | 257 testes, incluindo um invasor atacando o fechamento da compra |
+
+React 19 e Vite na tela, Express 5 e o SQLite do próprio Node atrás. Não precisa instalar banco de dados.
+
+| Ajuste | Para quê |
+| --- | --- |
+| `PORTA` | Trocar a porta 4280 |
+| `DADOS` | Guardar os dados em outra pasta |
+| `RECORTE` | Escolher o tira-fundo: `forte`, `leve` ou `nao` |
+| `PROXY` | Dizer quem fica na frente da loja, no servidor |
+
+```bash
+npm run dev     # a tela, atualizando enquanto você mexe (com o npm start ligado em outro terminal)
+npm test        # os testes
+```
+
+## Bugs e PRs
+
+**Este projeto é de vocês.** Baixe, modifique, adapte para o seu cliente, venda. Foi para isso que ele foi aberto.
+
+**Achou um bug?** Abra uma [issue](../../issues) contando o que aconteceu e como repetir. Issue é só para bug.
+
+**Quer algo diferente?** Faça um fork e deixe do seu jeito. Não aceitamos Pull Requests.
+
+## Quem fez
+
+[X @mongarde](https://x.com/mongarde) · [Instagram @mongarde_](https://instagram.com/mongarde_) · [YouTube @mongarde](https://www.youtube.com/@mongarde) · [outros projetos grátis](https://deidegraca.com.br)
 
 A ideia inicial veio de [@pedrinhooo044](https://x.com/pedrinhooo044), no X.
 
 As fotos de exemplo e as letras têm os autores em [CREDITOS.md](CREDITOS.md).
+
+Licença [MIT](LICENSE).
