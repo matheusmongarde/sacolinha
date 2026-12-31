@@ -37,7 +37,11 @@ Foto do celular, em cima da mesa mesmo. O fundo sai no seu computador, sem manda
 <!-- VIDEO:INICIO -->
 ## Vídeo
 
-O passo a passo, da instalação à primeira venda, sai em breve no canal: **[youtube.com/@mongarde](https://www.youtube.com/@mongarde)**
+<a href="https://youtu.be/T35ZBU4kiEo"><img src=".github/imagens/video.jpg" alt="Assistir no YouTube: Sacolinha, o sistema grátis pra criar sua loja virtual" width="100%"></a>
+
+São 20 minutos, da instalação até a loja por dentro. Vá direto ao que interessa:
+
+[Baixar e instalar](https://youtu.be/T35ZBU4kiEo?t=85) · [Loja de teste](https://youtu.be/T35ZBU4kiEo?t=225) · [Painel](https://youtu.be/T35ZBU4kiEo?t=249) · [Produto sem fundo](https://youtu.be/T35ZBU4kiEo?t=315) · [Página da loja](https://youtu.be/T35ZBU4kiEo?t=474) · [Conexões](https://youtu.be/T35ZBU4kiEo?t=580) · [Segurança](https://youtu.be/T35ZBU4kiEo?t=864)
 <!-- VIDEO:FIM -->
 
 ## Instalar
