@@ -4,6 +4,7 @@ import path from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { Aviso } from './erro.mjs';
+import { TAR } from './tar.mjs';
 
 const VERSAO = /^v?(\d+)\.(\d+)\.(\d+)$/;
 const partes = (v) => VERSAO.exec(String(v ?? ''))?.slice(1).map(Number) ?? null;
@@ -26,7 +27,7 @@ export function criarVersao(banco, { raiz, buscar = fetch, agora = Date.now, tro
     fs.rmSync(nova, { recursive: true, force: true }); fs.mkdirSync(nova, { recursive: true }); const pacote = path.join(casa, 'pacote.tar.gz');
     const r = await pede(v.pacote, 10 * 6e4); if (!r.ok || !r.body) throw new Error('O download da versão nova falhou.'); let n = 0;
     await pipeline(Readable.fromWeb(r.body), async function* (s) { for await (const b of s) { n += b.length; if (n > TETO) throw new Error('A versão nova veio grande demais.'); yield b; } }, fs.createWriteStream(pacote));
-    await rodarNo('tar', ['-xzf', pacote, '-C', nova, '--strip-components=1'], nova); fs.rmSync(pacote, { force: true });
+    await rodarNo(TAR, ['-xzf', pacote, '-C', nova, '--strip-components=1'], nova); fs.rmSync(pacote, { force: true });
     const p = JSON.parse(fs.readFileSync(path.join(nova, 'package.json'), 'utf8')); if (p.version !== v.versao || !fs.existsSync(path.join(nova, 'server', 'index.mjs'))) throw new Error('O pacote que chegou não é o da versão nova.');
     estado = 'montando'; await rodar(nova, ['ci', '--include=dev', '--no-audit', '--no-fund']); await rodar(nova, ['run', 'build']); if (!fs.existsSync(path.join(nova, 'dist', 'index.html'))) throw new Error('A versão nova não montou.');
     fs.writeFileSync(path.join(casa, 'plano.json'), JSON.stringify({ de: eu.version, para: v.versao }));
