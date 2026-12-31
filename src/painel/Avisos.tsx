@@ -1,0 +1,30 @@
+import { useEffect, useState, type ReactNode } from 'react';
+import type { LojaDona } from '../modelo';
+import { PELO_ZAP, vaiPeloZap } from '../../compartilhado/avisos.mjs';
+import { api, para } from '../util';
+import { Abas, Chave, Janela, usePainel } from './comum';
+
+const NOMES = [['recebido', 'Pedido recebido'], ['falta', 'Falta pagar'], ['pago', 'Pagamento confirmado'], ['enviado', 'Saiu ou está pronto'], ['chegando', 'Saiu para a casa do cliente'], ['entregue', 'Entregue'], ['cancelado', 'Pedido cancelado'], ['devolvido', 'Dinheiro devolvido'], ['nota', 'Nota fiscal'], ['trocaPedida', 'Troca pedida'], ['trocaAprovada', 'Troca aprovada'], ['trocaRecusada', 'Troca recusada'], ['trocaFeita', 'Troca resolvida'], ['avaliar', 'Pedir avaliação'], ['sacola', 'Sacola esquecida'], ['sacola2', 'Sacola, segundo lembrete'], ['voltou', 'Produto chegou de novo'], ['clubeComecou', 'Entrou no clube'], ['clubeFalhou', 'Mensalidade não passou'], ['clubeVolta', 'Clube volta a cobrar'], ['clubeAcabou', 'Saiu do clube'], ['clubeAntes', 'Produto antes para o clube']] as const;
+const DE = [['pedido', 'Pedido', 0, 9], ['troca', 'Troca', 9, 13], ['venda', 'Vender de novo', 13, 17], ['clube', 'Clube', 17, 22]] as const;
+type Previa = { assunto: string; html: string; zap?: string };
+
+/** Todos os e-mails de uma vez, do jeito que chegam. Tocar em um abre ele para escrever. */
+function Modelos({ a, fechar, abrir }: { a: LojaDona['avisos']; fechar: () => void; abrir: (k: string) => void }) {
+  const [de, setDe] = useState<(typeof DE)[number][0]>('pedido'); const [v, setV] = useState<Record<string, Previa>>({}); const f = DE.find(([k]) => k === de)!; const l = NOMES.slice(f[2], f[3]);
+  useEffect(() => { let vivo = true; l.filter(([k]) => !v[k]).forEach(([k]) => api<Previa>('POST', `/painel/avisos/${k}/previa`, { recado: a.cliente[k].recado }).then((r) => vivo && setV((x) => ({ ...x, [k]: r })), () => undefined)); return () => { vivo = false; }; }, [de]); // eslint-disable-line react-hooks/exhaustive-deps
+  return <Janela nome="Modelos de e-mail" fechar={fechar} larga><Abas nome="Assunto" itens={DE.map(([k, n]) => [k, n] as const)} valor={de} muda={setDe} />
+    <ul className={`av-todos n${l.length}`}>{l.map(([k, n]) => <li key={k}><button type="button" onClick={() => abrir(k)} aria-label={`Abrir ${n}`}><span>{v[k] && <iframe title={n} sandbox="" tabIndex={-1} srcDoc={v[k].html} />}</span><b>{n}</b><small>{a.cliente[k].liga ? 'Ligado' : 'Desligado'}</small></button></li>)}</ul></Janela>;
+}
+
+/** Os avisos que a loja manda sozinha, por e-mail e pelo WhatsApp do ZapFlow: liga, desliga, põe uma frase sua e vê como chega. */
+export function AvisosEmail({ a, muda, Moldura }: { a: LojaDona['avisos']; muda: (a: LojaDona['avisos']) => void; Moldura: (p: { children: ReactNode }) => ReactNode }) {
+  const { carteiro, comZap, tentar } = usePainel(); const [todos, setTodos] = useState(false); const [qual, setQual] = useState<string>('pago'); const [de, setDe] = useState<(typeof DE)[number][0]>('pedido'); const faixa = DE.find(([k]) => k === de)!; const [v, setV] = useState<Previa | null>(null); const [indo, setIndo] = useState(false); const x = a.cliente[qual]; const um = (d: Partial<typeof x>, k = qual) => muda({ ...a, cliente: { ...a.cliente, [k]: { ...a.cliente[k], ...d } } });
+  useEffect(() => { let vivo = true; const t = setTimeout(() => api<Previa>('POST', `/painel/avisos/${qual}/previa`, { recado: x.recado }).then((r) => vivo && setV(r), () => undefined), 220); return () => { vivo = false; clearTimeout(t); }; }, [qual, x.recado]);
+  return Moldura({ children: <>
+    {!carteiro && <p className="av-falta"><span>Conecte o e-mail da loja para estes avisos saírem.</span><a className="bt" {...para('/painel/configuracoes/conexoes')}>Conectar</a></p>}
+    <div className={`av ${comZap ? 'dois' : ''}`}><div className="av-esq"><Abas nome="Assunto" itens={DE.map(([k, n]) => [k, n] as const)} valor={de} muda={(k) => { setDe(k); setQual(NOMES[DE.find(([x]) => x === k)![2]][0]); }} />{comZap && <p className="av-onde" aria-hidden="true"><span>WhatsApp</span><span>E-mail</span></p>}<ul>{NOMES.slice(faixa[2], faixa[3]).map(([k, n]) => <li key={k} className={k === qual ? 'este' : ''}><button type="button" aria-pressed={k === qual} onClick={() => setQual(k)}>{n}</button>{comZap && k in PELO_ZAP && <Chave liga={vaiPeloZap(a.cliente[k], k)} muda={(zap) => um({ zap }, k)}><span className="av-oculto">{n}, WhatsApp</span></Chave>}<Chave liga={a.cliente[k].liga} muda={(liga) => um({ liga }, k)}><span className="av-oculto">{n}, e-mail</span></Chave></li>)}</ul><button type="button" className="bt" onClick={() => setTodos(true)}>Ver todos os modelos</button></div>
+      <div className="av-dir"><label className="av-frase">Sua frase neste aviso<textarea className="av-t" rows={2} maxLength={300} value={x.recado} placeholder="Se quiser" onChange={(e) => um({ recado: e.target.value })} /></label>{comZap && v?.zap && <p className="av-zap" aria-label="Como chega no WhatsApp">{v.zap.split(/\*([^*\n]+)\*/).map((x, i) => (i % 2 ? <b key={i}>{x}</b> : x))}</p>}<figure className="av-carta"><figcaption><b>{v?.assunto ?? 'Abrindo'}</b>{carteiro && <button type="button" className="bt" disabled={indo} onClick={async () => { setIndo(true); await tentar(() => api('POST', `/painel/avisos/${qual}/teste`, { recado: x.recado }), 'Mandei para o seu e-mail'); setIndo(false); }}>{indo ? 'Mandando' : 'Mandar para mim'}</button>}</figcaption>{v && <iframe title="Como o e-mail chega" sandbox="" srcDoc={v.html} />}</figure></div></div>
+    {todos && <Modelos a={a} fechar={() => setTodos(false)} abrir={(k) => { setDe(DE.find(([, , i, f]) => { const n = NOMES.findIndex(([x]) => x === k); return n >= i && n < f; })![0]); setQual(k); setTodos(false); }} />}
+    <div className="cartao bloco"><Chave liga={a.dono} muda={(dono) => muda({ ...a, dono })}>Me avisar de pedido, troca, clube e avaliação por e-mail</Chave>
+    <label>Endereço da loja na internet<input type="url" value={a.site} placeholder="https://minhaloja.com.br" onChange={(e) => muda({ ...a, site: e.target.value })} /></label></div></> });
+}

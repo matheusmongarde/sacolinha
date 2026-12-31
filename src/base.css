@@ -1,0 +1,27 @@
+@font-face { font-family: texto; src: url(/fontes/texto.woff2) format('woff2'); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: anton; src: url(/fontes/anton.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: big; src: url(/fontes/big.woff2) format('woff2'); font-weight: 900; font-display: swap; }
+@font-face { font-family: brico; src: url(/fontes/brico.woff2) format('woff2'); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: corpo; src: url(/fontes/isans.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: jakarta; src: url(/fontes/jakarta.woff2) format('woff2'); font-weight: 300 800; font-display: swap; }
+@font-face { font-family: unb; src: url(/fontes/unb.woff2) format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: syne; src: url(/fontes/syne.woff2) format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: bodo; src: url(/fontes/bodo.woff2) format('woff2'); font-style: italic; font-display: swap; }
+@font-face { font-family: instr; src: url(/fontes/instr.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: titan; src: url(/fontes/titan.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: shrik; src: url(/fontes/shrik.woff2) format('woff2'); font-display: swap; }
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { font: 500 17px/1.5 texto, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: default; }
+a { color: inherit; }
+img, svg { display: block; }
+ul { list-style: none; padding: 0; }
+[hidden] { display: none !important; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+.nao-abriu { min-height: 100svh; display: grid; align-content: center; justify-items: center; gap: 18px; padding: 24px; text-align: center; background: #f6f6f5; color: #151617; font-family: corpo, system-ui, sans-serif; animation: nao-abriu .2s .6s backwards; } .nao-abriu h1 { font-size: 34px; letter-spacing: -.03em; } .nao-abriu button { min-height: 54px; padding: 0 30px; border-radius: 18px; background: #151617; color: #fff; font-weight: 600; } .nao-abriu a { color: inherit; } @keyframes nao-abriu { from { opacity: 0; } }

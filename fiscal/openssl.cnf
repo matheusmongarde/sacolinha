@@ -1,0 +1,9 @@
+# Certificado A1 emitido no formato antigo só abre com estes dois ligados.
+openssl_conf = inicio
+[inicio]
+providers = provedores
+[provedores]
+default = ligado
+legacy = ligado
+[ligado]
+activate = 1

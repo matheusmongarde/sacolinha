@@ -1,0 +1,9 @@
+node_modules
+dist
+dados
+.git
+.env
+.atualizacao
+*.log
+.DS_Store
+.php

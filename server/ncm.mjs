@@ -1,0 +1,27 @@
+import fs from 'node:fs';
+
+/** A tabela oficial de NCM da Receita (Siscomex, 30/12/2026): [código, descrição], do capítulo ao item. */
+let tabela = null; const limpo = (t) => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); const raiz = (p) => (p.length > 3 ? p.replace(/(oes|aes|ais|eis|s)$/, '') : p);
+/** Como o povo chama, e onde a tabela esconde. A Receita não escreve "pelúcia", "tênis" nem "moletom". */
+const POVO = {
+  pelucia: ['95030031', '95030039'], urso: ['95030031'], bicho: ['95030031'], boneca: ['95030022', '95030021'], boneco: ['95030022', '95030021'], carrinho: ['95030098', '95030097', '95030010'], brinquedo: ['95030099', '95030098', '95030097'], 'quebra-cabeca': ['95030070'], blocos: ['95030060'], montar: ['95030060'], fantoche: ['95030039', '95030099'], naninha: ['95030031'], chaveiro: ['73269090', '39269090'], almofadinha: ['94049000'], tabuleiro: ['95049090'], jogo: ['95049090'],
+  camiseta: ['61091000', '61099000'], camisa: ['62052000', '61051000', '62063000'], blusa: ['61061000', '62063000'], moletom: ['61102000', '61103000'], casaco: ['61102000', '62014000'], calca: ['62034200', '62046200'], jeans: ['62034200', '62046200'], short: ['62034200', '62046200'], bermuda: ['62034200', '62046200'], vestido: ['62044200', '62044300', '61044200'], saia: ['62045200', '61045200'], calcinha: ['61082100', '61082200'], sutia: ['62121000'], cueca: ['61071100', '61071200'], pijama: ['61083100', '61072100'], meia: ['61159500', '61159600'], biquini: ['61124100'], bone: ['65050022', '65050012'], gorro: ['65050090'], cinto: ['42033000'],
+  tenis: ['64041100', '64021900', '64041900'], sapato: ['64039990', '64041900'], sandalia: ['64029990', '64039990'], chinelo: ['64022000', '64029990'], bota: ['64039190', '64039990'], mochila: ['42029200'], bolsa: ['42022210', '42022220', '42022100'], carteira: ['42023200', '42023100'], mala: ['42021210', '42021220'], capinha: ['39269090', '42023200'],
+  brinco: ['71171900', '71131900'], colar: ['71171900', '71131900'], pulseira: ['71171900', '71131900'], anel: ['71171900', '71131900'], bijuteria: ['71171900'], oculos: ['90041000', '90049090'], relogio: ['91021110', '91021210'], perfume: ['33030010', '33030020'], batom: ['33041000'], maquiagem: ['33049990', '33042010'], creme: ['33049910'], shampoo: ['33051000'], sabonete: ['34011190', '34013000'], vela: ['34060000'], caneca: ['69120000', '69111010', '70133700'], copo: ['70133700', '39241000', '73239300'], garrafa: ['96170010', '39233090', '73239300'],
+  fone: ['85183000'], carregador: ['85044010'], cabo: ['85444200'], mouse: ['84716053'], teclado: ['84716052'], livro: ['49019900'], caderno: ['48202000'], quadro: ['49119100', '44149000'], almofada: ['94049000'], lencol: ['63022100', '63023100'], toalha: ['63026000'], cobertor: ['63014000'], cafe: ['09012100'], chocolate: ['18063110', '18069000', '18063210'], biscoito: ['19053100'], whey: ['21069030'], suplemento: ['21069030'], racao: ['23091000'], coleira: ['42010090'], planta: ['06029090'], tapete: ['57050000', '63079090'], luminaria: ['94052100', '94052900'], cadeira: ['94016100', '94017100', '94018000'], mesa: ['94036000', '94032090'],
+};
+function abrir() {
+  if (tabela) return tabela; const m = new Map(JSON.parse(fs.readFileSync(new URL('./ncm.json', import.meta.url), 'utf8')));
+  tabela = new Map(); for (const [c, d] of m) if (c.length === 8) { const pais = [4, 5, 6, 7].map((n) => m.get(c.slice(0, n))).filter(Boolean); const de = [...pais].reverse().find((x) => !/^Outr[oa]s?:?$/.test(x) && x !== d) ?? ''; tabela.set(c, { nome: d, de, busca: limpo([...pais, d].join(' ')).split(/[^a-z0-9]+/).map(raiz) }); } return tabela;
+}
+const curto = (x) => { const y = x.replace(/[:.\s]+$/, ''); return y.length > 120 ? `${y.slice(0, 118).replace(/\s+\S*$/, '')}…` : y; }; /** "ursinho" e "ursa" são urso; "xicrinha" é xícara. */
+const tronco = (p) => raiz(p).replace(/(z?inh[oa]|[oa])$/, ''); const mostra = (c) => ({ ncm: c, nome: curto(abrir().get(c).nome), de: curto(abrir().get(c).de) });
+export const nomeDoNcm = (c) => (abrir().has(String(c)) ? [mostra(String(c)).nome, mostra(String(c)).de].filter(Boolean).join(', em ') : '');
+/** Procura por número ou por nome. Primeiro o nome do dia a dia, depois as palavras da tabela. */
+export function procurarNcm(texto) {
+  const t = abrir(); const b = limpo(texto).slice(0, 80).trim(); const dig = b.replace(/[.\s]/g, ''); if (/^\d{2,8}$/.test(dig)) return [...t.keys()].filter((c) => c.startsWith(dig)).slice(0, 12).map(mostra);
+  const palavras = b.split(/[^a-z0-9-]+/).filter((p) => p.length > 2 && !['para', 'com', 'sem', 'dos', 'das', 'kit', 'mini'].includes(p)); if (!palavras.length) return []; const achou = new Set();
+  const povo = Object.entries(POVO); for (const p of palavras) { const l = povo.filter(([k]) => raiz(k) === raiz(p)); for (const [, v] of l.length ? l : povo.filter(([k]) => tronco(k) === tronco(p) && !k.endsWith('inha'))) for (const c of v) if (t.has(c)) achou.add(c); }
+  const partes = palavras.flatMap((p) => p.split('-')).filter((p) => p.length > 2).map(raiz); const notas = []; for (const [c, x] of t) { let n = 0; for (const p of partes) if (x.busca.some((y) => y.startsWith(p))) n += 1; if (n && (n === partes.length || !achou.size)) notas.push([c, n, x.busca.length]); }
+  for (const [c] of notas.sort((a, z) => z[1] - a[1] || a[2] - z[2] || a[0].localeCompare(z[0]))) { if (achou.size >= 12) break; achou.add(c); } return [...achou].slice(0, 12).map(mostra);
+}

@@ -1,0 +1,32 @@
+import { useEffect, useState } from 'react';
+import { UFS } from '../../compartilhado/frete.mjs';
+import type { Regra } from '../modelo';
+import { api, dinheiro, sem } from '../util';
+import { Abas, Caixa, Chave, Ic, MiniFoto, usePainel } from './comum';
+import { Dinheiro } from './Dinheiro';
+
+export type Resumo = { transportadora: string | null; rastreio: boolean; custo: { nome: string; pedidos: number; custo: number }[] };
+const NOVA: Omit<Regra, 'id'> = { liga: true, nome: '', minimo: 0, ufs: [], produtos: [], primeira: false, teto: null, vale: 'barata' };
+const REGIOES: [string, string[]][] = [['Sudeste', ['ES', 'MG', 'RJ', 'SP']], ['Sul', ['PR', 'RS', 'SC']], ['Nordeste', ['AL', 'BA', 'CE', 'MA', 'PB', 'PE', 'PI', 'RN', 'SE']], ['Centro-Oeste', ['DF', 'GO', 'MS', 'MT']], ['Norte', ['AC', 'AM', 'AP', 'PA', 'RO', 'RR', 'TO']]];
+/** A regra em uma frase, do jeito que se explica para alguém. */
+function frase(r: Regra) {
+  const l = [r.minimo > 0 && `compras a partir de ${dinheiro(r.minimo)}`, r.primeira && 'primeira compra', r.produtos.length > 0 && `${r.produtos.length} ${r.produtos.length === 1 ? 'produto' : 'produtos'}`, r.ufs.length > 0 && (REGIOES.filter(([, u]) => u.every((x) => r.ufs.includes(x))).map(([n]) => n).concat(r.ufs.filter((x) => !REGIOES.some(([, u]) => u.includes(x) && u.every((y) => r.ufs.includes(y))))).join(', '))].filter(Boolean);
+  return `${l.length ? l.join(', ').replace(/^./, (c) => c.toUpperCase()) : 'Todas as compras'}. ${r.vale === 'todas' ? 'Qualquer entrega' : 'Na entrega mais barata'}${r.teto === null ? '' : `, a loja paga até ${dinheiro(r.teto)}`}.`;
+}
+
+function Uma({ r, muda, tirar, gasto }: { r: Regra; muda: (r: Regra) => void; tirar: () => void; gasto?: { pedidos: number; custo: number } }) {
+  const { produtos } = usePainel(); const [abre, setAbre] = useState(!r.nome); const [s, setS] = useState<{ de: number; pedidos: number; custo: number } | null>(null); const [q, setQ] = useState(''); const um = (d: Partial<Regra>) => muda({ ...r, ...d }); const chave = JSON.stringify({ ...r, nome: '', liga: true });
+  useEffect(() => { if (!abre) return undefined; let vivo = true; const t = setTimeout(() => api('POST', '/painel/frete/simular', r).then((x) => vivo && setS(x), () => undefined), 350); return () => { vivo = false; clearTimeout(t); }; }, [chave, abre]); // eslint-disable-line react-hooks/exhaustive-deps
+  const troca = (u: string[]) => um({ ufs: u.every((x) => r.ufs.includes(x)) ? r.ufs.filter((x) => !u.includes(x)) : [...new Set([...r.ufs, ...u])] }); const acha = produtos.filter((p) => p.situacao !== 'arquivado' && !r.produtos.includes(p.id) && sem(p.nome).includes(sem(q.trim()))).slice(0, 30);
+  return <li className="fg"><div className="fg-topo"><Chave liga={r.liga} muda={(liga) => um({ liga })}><b>{r.nome || 'Regra nova'}</b><small>{frase(r)}{gasto && ` Custou ${dinheiro(gasto.custo)} em 30 dias, em ${gasto.pedidos} ${gasto.pedidos === 1 ? 'pedido' : 'pedidos'}.`}</small></Chave><button type="button" className="bt pequeno" aria-expanded={abre} onClick={() => setAbre(!abre)}>{abre ? 'Fechar' : 'Mudar'}</button></div>
+    {abre && <div className="dentro"><div className="par"><label>Nome da regra<input required maxLength={60} value={r.nome} placeholder="Ex.: Sul e Sudeste" onChange={(e) => um({ nome: e.target.value })} /></label><label>Compras a partir de<Dinheiro valor={r.minimo || null} muda={(v) => um({ minimo: v ?? 0 })} placeholder="Qualquer valor" /></label></div>
+      <div className="rotulo">Para onde<div className="abas solta" role="group" aria-label="Regiões"><button type="button" aria-pressed={!r.ufs.length} onClick={() => um({ ufs: [] })}>Brasil todo</button>{REGIOES.map(([n, u]) => <button key={n} type="button" aria-pressed={u.every((x) => r.ufs.includes(x))} onClick={() => troca(u)}>{n}</button>)}</div><div className="abas solta fg-ufs" role="group" aria-label="Estados">{UFS.map((u: string) => <button key={u} type="button" aria-pressed={r.ufs.includes(u)} onClick={() => troca([u])}>{u}</button>)}</div></div>
+      <div className="rotulo">Quais produtos<div className="fg-prod">{!r.produtos.length && <span>Todos</span>}{r.produtos.map((id) => { const p = produtos.find((x) => x.id === id); return p && <button key={id} type="button" className="fg-um" onClick={() => um({ produtos: r.produtos.filter((x) => x !== id) })} aria-label={`Tirar ${p.nome}`}><MiniFoto f={p.fotos[0]} nome={p.nome} />{p.nome}<Ic n="fechar" t={14} /></button>; })}<Caixa nome="Escolher produtos" classe="bt pequeno" botao="Escolher">{() => <><input type="search" autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar" aria-label="Buscar produto" /><div className="cx-lista">{acha.map((p) => <button key={p.id} type="button" onClick={() => um({ produtos: [...r.produtos, p.id] })}>{p.nome}</button>)}{!acha.length && <p>Nada com esse nome.</p>}</div></>}</Caixa></div>{r.produtos.length > 0 && <p className="dica">Vale quando a sacola só tem estes produtos.</p>}</div>
+      <Chave liga={r.primeira} muda={(primeira) => um({ primeira })}>Só na primeira compra da pessoa</Chave>
+      <div className="par"><div className="rotulo">Em qual entrega<Abas nome="Em qual entrega" itens={[['barata', 'Na mais barata'], ['todas', 'Em todas']] as const} valor={r.vale} muda={(vale) => um({ vale })} /></div><label>A loja paga até<Dinheiro valor={r.teto} muda={(teto) => um({ teto })} placeholder="O frete todo" /></label></div>
+      {s && <p className="fg-custo" role="status">{!s.de ? 'Quando você tiver vendas com entrega, mostro aqui quanto esta regra custaria.' : s.pedidos ? <>Nos últimos 90 dias, teria valido em <b>{s.pedidos} de {s.de}</b> {s.de === 1 ? 'pedido' : 'pedidos'} e custado <b>{dinheiro(s.custo)}</b>.</> : `Nos últimos 90 dias, não teria valido em nenhum dos ${s.de} pedidos.`}</p>}
+      <button type="button" className="bt pequeno" onClick={tirar}>Apagar a regra</button></div>}</li>;
+}
+export function RegrasGratis({ l, muda, custo }: { l: Regra[]; muda: (l: Regra[]) => void; custo: Resumo['custo'] }) {
+  return <>{l.length > 0 && <ul className="fg-lista">{l.map((r, i) => <Uma key={r.id} r={r} gasto={custo.find((c) => c.nome === r.nome)} muda={(x) => muda(l.map((y, n) => (n === i ? x : y)))} tirar={() => muda(l.filter((_, n) => n !== i))} />)}</ul>}<button type="button" className="bt" onClick={() => muda([...l, { ...NOVA, id: `r-${Date.now()}` }])}><Ic n="mais" />Nova regra</button></>;
+}

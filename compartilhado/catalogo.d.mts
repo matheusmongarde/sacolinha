@@ -1,0 +1,10 @@
+type Prod = { categoria: string; sub: string; marca: string; preco: number; precoDe: number | null; ficha: Record<string, string[]>; opcoes: { nome: string; valores: { nome: string; cor?: string }[] }[]; variantes: { preco: number | null }[] };
+export type Filtros = { marcados: Map<string, string[]>; de: number | null; ate: number | null; oferta: boolean };
+export type Grupo = { nome: string; chave: string; valores: { nome: string; slug: string; cor: string | null; quantos: number }[] };
+export type Categoria<T> = { nome: string; slug: string; foto: string | null; produtos: T[]; subs: { nome: string; slug: string; quantos: number }[] };
+export function enderecoDe(s: string): string;
+export function emOferta(p: Prod): boolean;
+export function categoriasDe<T extends Prod>(produtos: T[], escolha?: { nome: string; foto: string | null }[]): Categoria<T>[];
+export function lerFiltros(p: URLSearchParams): Filtros;
+export function filtrar<T extends Prod>(l: T[], f: Filtros): T[];
+export function filtrosDe(l: Prod[], f: Filtros): { grupos: Grupo[]; menor: number; maior: number; ofertas: number };

@@ -1,0 +1,42 @@
+{
+  "name": "sacolinha",
+  "version": "1.0.0",
+  "description": "Loja virtual completa, grátis e de código aberto",
+  "private": true,
+  "license": "MIT",
+  "repository": "github:matheusmongarde/sacolinha",
+  "type": "module",
+  "scripts": {
+    "preinstall": "node scripts/confere-node.cjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "start": "node server/ligar.mjs",
+    "test": "node --test testes/*.test.mjs",
+    "nova-senha": "node scripts/nova-senha.mjs"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^4.4.1",
+    "express": "^5.1.0",
+    "nodemailer": "^11.4.1",
+    "open-bot-avatar": "0.5.2",
+    "qrcode": "^1.5.4",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  },
+  "optionalDependencies": {
+    "onnxruntime-node": "1.23.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "overrides": {
+    "adm-zip": "^0.7.2"
+  }
+}
